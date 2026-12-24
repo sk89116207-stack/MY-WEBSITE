@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC Center | Digital Services</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f7f9fc;
+    color: #17233b;
+}
+
+header {
+    background: #101d36;
+    color: white;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #35c9a0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+}
+
+nav a:hover {
+    color: #35c9a0;
+}
+
+.hero {
+    min-height: 520px;
+    padding: 100px 8%;
+    background: linear-gradient(120deg, #101d36, #173e62);
+    color: white;
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tag {
+    color: #35c9a0;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #35c9a0;
+}
+
+.hero p {
+    color: #d2dbea;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 27px;
+    background: #35c9a0;
+    color: #102039;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-top: 25px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #21ad86;
+}
+
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    font-size: 34px;
+    color: #142641;
+}
+
+.section-title p {
+    color: #738096;
+    margin-top: 10px;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 23px;
+}
+
+.service-card {
+    background: white;
+    padding: 30px 22px;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px #17233b0d;
+    transition: .3s;
+    border: 1px solid #edf0f5;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px #17233b18;
+}
+
+.service-icon {
+    font-size: 35px;
+    margin-bottom: 17px;
+}
+
+.service-card h3 {
+    margin-bottom: 10px;
+    color: #142641;
+}
+
+.service-card p {
+    color: #738096;
+    line-height: 1.6;
+}
+
+.about {
+    background: #eaf3f5;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.9;
+    color: #56657a;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+}
+
+.contact-info, .contact-form {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px #17233b0d;
+}
+
+.contact-info h3, .contact-form h3 {
+    margin-bottom: 22px;
+}
+
+.contact-info p {
+    margin: 18px 0;
+    color: #56657a;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #dce2eb;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contact-form button {
+    width: 100%;
+}
+
+footer {
+    background: #101d36;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+footer span {
+    color: #35c9a0;
+}
+
+.whatsapp {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #20c56b;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    box-shadow: 0 5px 15px #0003;
+    z-index: 99;
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 75px 7%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CSC <span>Center</span></div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME SECTION -->
+<div class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">WELCOME TO CSC CENTER (SURAJ PRAJAPATI)</div>
+
+        <h1>
+            Your Digital <span>Service</span>
+            Center
+        </h1>
+
+        <p>
+            Aapki sabhi digital aur online services ke liye
+            ek hi jagah. Fast, Easy aur Reliable Service.
+        </p>
+
+        <a href="#services" class="btn">Explore Services →</a>
+    </div>
+</div>
+
+<!-- SERVICES SECTION -->
+<section id="services">
+    <div class="section-title">
+        <h2>Our Services</h2>
+        <p>Humari available services dekhein</p>
+    </div>
+
+    <div class="services">
+
+        <div class="service-card">
+            <div class="service-icon">🪪</div>
+            <h3>PAN Card</h3>
+            <p>PAN Card application aur sambandhit online services.</p>
+            <p>online form services</p>
+
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📝</div>
+            <h3>Online Form</h3>
+            <p>Online application aur form filling assistance.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🏦</div>
+            <h3>Banking Services</h3>
+            <p>Available banking aur digital payment services.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">💡</div>
+            <h3>Bill Payment</h3>
+            <p>Electricity aur anya bill payment assistance.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📄</div>
+            <h3>Document Services</h3>
+            <p>Printout, photocopy aur document related work.</p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🎓</div>
+            <h3>Scholarship Form</h3>
+            <p>Scholarship application aur online form assistance.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about" id="about">
+    <div class="section-title">
+        <h2>About Our CSC Center</h2>
+        <p>Digital services made simple</p>
+    </div>
+
+    <p>
+        Welcome to our CSC Center. Hamara uddeshya customers
+        ko digital services aur online application mein
+        aasaan aur suvidhajanak assistance dena hai.
+        Hum aapki seva mein hamesha tatpar hain.
+    </p>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact">
+    <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>Humse sampark karein</p>
+    </div>
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+            <h3>Get In Touch</h3>
+
+            <p>📍 Address: SIKANDARPUR (BICH BAZAR) ,CHAKIA,CHADNAULI,232103</p>
+
+            <p>📞 Phone: +91 9335473378</p>
+
+            <p>✉️ Email: sk89116207@gmail.com</p>
+
+            <p>🕒 Timing: Monday - Saturday</p>
+        </div>
+
+        <div class="contact-form">
+            <h3>Send Message</h3>
+
+            <form id="contactForm">
+
+                <input type="text"
+                    id="name"
+                    placeholder="Your Name"
+                    required>
+
+                <input type="tel"
+                    id="phone"
+                    placeholder="Mobile Number"
+                    pattern="[0-9]{10}"
+                    required>
+
+                <textarea id="message"
+                    placeholder="Your Message"
+                    required></textarea>
+
+                <button type="submit" class="btn">
+                    Send on WhatsApp →
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 <span>CSC Center</span>. All Rights Reserved.</p>
+    <p>Designed with ❤️</p>
+</footer>
+
+<a href="https://wa.me/91XXXXXXXXXX"
+   class="whatsapp"
+   target="_blank">
+   WhatsApp
+</a>
+
+<script>
+
+// Contact Form
+document.getElementById("contactForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    // Apna WhatsApp number yahan dalein
+    const whatsappNumber = "91XXXXXXXXXX";
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        alert("Please enter a valid 10 digit mobile number.");
+        return;
+    }
+
+    const text = `Hello CSC Center!
+
+Name: ${name}
+Phone: ${phone}
+Message: ${message}`;
+
+    const url = "https://wa.me/" + whatsappNumber +
+                "?text=" + encodeURIComponent(text);
+
+    window.open(url, "_blank");
+
+});
+
+</script>
+
+</body>
+</html>
